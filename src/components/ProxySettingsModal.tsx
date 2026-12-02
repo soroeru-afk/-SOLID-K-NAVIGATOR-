@@ -81,14 +81,17 @@ export default function ProxySettingsModal({ isOpen, onClose }: Props) {
     }
   };
 
-  // さきほど全銘柄完走できた「バージョン4」そのままのシンプルなGASコード
+  // 日本株・米国株（ティッカー）＋株探「概要」自動補完対応のGASコード
   const gasSampleCode = `function doGet(e) {
-  var code = (e && e.parameter && e.parameter.code) ? String(e.parameter.code).trim() : "7203";
+  var code = (e && e.parameter && e.parameter.code) ? String(e.parameter.code).trim().toUpperCase() : "7203";
+  var needDesc = (e && e.parameter && e.parameter.needDesc === "1");
+  var isUs = /^[A-Z]/.test(code);
   var price = null;
+  var description = "";
 
-  // 1. Yahoo Finance Japan から取得
+  // 1. Yahoo Finance Japan から株価取得（米国株は .T なし）
   try {
-    var yUrl = "https://finance.yahoo.co.jp/quote/" + code + ".T";
+    var yUrl = "https://finance.yahoo.co.jp/quote/" + encodeURIComponent(code) + (isUs ? "" : ".T");
     var yRes = UrlFetchApp.fetch(yUrl, {
       muteHttpExceptions: true,
       headers: {
@@ -102,27 +105,45 @@ export default function ProxySettingsModal({ isOpen, onClose }: Props) {
     }
   } catch (yErr) {}
 
-  // 2. 株探 (Kabutan) からフォールバック取得
-  if (!price) {
+  // 2. 株探 (Kabutan / 株探米国株) からフォールバック株価・企業概要を取得
+  if (!price || needDesc) {
     try {
-      var kUrl = "https://kabutan.jp/stock/?code=" + code;
+      var kUrl = isUs
+        ? "https://us.kabutan.jp/stocks/" + encodeURIComponent(code)
+        : "https://kabutan.jp/stock/?code=" + encodeURIComponent(code);
       var kRes = UrlFetchApp.fetch(kUrl, {
         muteHttpExceptions: true,
         headers: { "User-Agent": "Mozilla/5.0" }
       });
       var kHtml = kRes.getContentText();
-      var km = kHtml.match(/([0-9,]+(?:\\.[0-9]+)?)\\s*円/);
-      if (km && km[1]) {
-        price = km[1];
+      if (!price) {
+        var km = isUs
+          ? kHtml.match(/\\$\\s*([0-9,]+(?:\\.[0-9]+)?)/)
+          : kHtml.match(/([0-9,]+(?:\\.[0-9]+)?)\\s*円/);
+        if (km && km[1]) {
+          price = km[1];
+        }
+      }
+      var dm = kHtml.match(/<th[^>]*>\\s*概要\\s*<\\/th>\\s*<td[^>]*>([\\s\\S]*?)<\\/td>/);
+      if (dm && dm[1]) {
+        var cleaned = dm[1].replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+        if (cleaned && !/^[-－―ー]+$/.test(cleaned)) {
+          description = cleaned;
+        }
       }
     } catch (kErr) {}
   }
 
-  var output = ContentService.createTextOutput(JSON.stringify({
+  var resObj = {
     code: code,
     price: price || "?",
     success: !!price
-  }));
+  };
+  if (description) {
+    resObj.description = description;
+  }
+
+  var output = ContentService.createTextOutput(JSON.stringify(resObj));
   output.setMimeType(ContentService.MimeType.JSON);
   return output;
 }`;

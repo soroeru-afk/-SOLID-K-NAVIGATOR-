@@ -437,12 +437,13 @@ export default function App() {
     };
   }, [isDraggingSidebar, sidebarPos]);
 
-  const getPriceFetchUrl = (code: string) => {
+  const getPriceFetchUrl = (code: string, needDesc?: boolean) => {
     const customUrl = localStorage.getItem('KNAV_CUSTOM_API_URL')?.trim();
+    const descParam = needDesc ? '&needDesc=1' : '';
     if (customUrl) {
       return customUrl.includes('?') 
-        ? `${customUrl}&code=${encodeURIComponent(code)}`
-        : `${customUrl}?code=${encodeURIComponent(code)}`;
+        ? `${customUrl}&code=${encodeURIComponent(code)}${descParam}`
+        : `${customUrl}?code=${encodeURIComponent(code)}${descParam}`;
     }
     return `/api/fetch-price?code=${encodeURIComponent(code)}`;
   };
@@ -466,7 +467,8 @@ export default function App() {
 
     setRefreshingCode(code);
     try {
-      const url = getPriceFetchUrl(code);
+      const needsDescription = stocks.some(s => s.code === code && (!s.description || !s.description.trim()));
+      const url = getPriceFetchUrl(code, needsDescription);
       const res = await safeFetch(url, {
         headers: { 'Accept': 'application/json' }
       }, 10000);
@@ -484,6 +486,7 @@ export default function App() {
       if (res.ok) {
         const data = await res.json();
         const price = data?.price || data?.PRICE || (data?.data && (data.data.price || data.data.PRICE));
+        const fetchedDescription = typeof data?.description === 'string' ? data.description.trim() : '';
         if (price && price !== '?') {
           localStorage.setItem('KNAV_SX_CLOSE_' + code, JSON.stringify({
             price: price,
@@ -492,7 +495,8 @@ export default function App() {
           setStocks(prev => prev.map(s => s.code === code ? { 
             ...s, 
             price: price, 
-            priceUpdatedAt: Date.now() 
+            priceUpdatedAt: Date.now(),
+            ...((!s.description || !s.description.trim()) && fetchedDescription ? { description: fetchedDescription } : {})
           } : s));
         } else {
           alert(`銘柄(${code})の現在値が見つかりませんでした。`);
@@ -556,7 +560,8 @@ export default function App() {
       const batch = allStocks.slice(i, i + BATCH_SIZE);
       await Promise.all(batch.map(async (st) => {
         try {
-          const url = getPriceFetchUrl(st.code);
+          const needsDescription = !st.description || !st.description.trim();
+          const url = getPriceFetchUrl(st.code, needsDescription);
           const res = await safeFetch(url, {
             headers: { 'Accept': 'application/json' }
           }, isCustom ? 7000 : 5000);
@@ -574,6 +579,7 @@ export default function App() {
           if (res.ok) {
             const data = await res.json();
             const price = data?.price || data?.PRICE || (data?.data && (data.data.price || data.data.PRICE));
+            const fetchedDescription = typeof data?.description === 'string' ? data.description.trim() : '';
             if (price && price !== '?') {
               localStorage.setItem('KNAV_SX_CLOSE_' + st.code, JSON.stringify({
                 price: price,
@@ -582,7 +588,8 @@ export default function App() {
               setStocks(prev => prev.map(s => s.code === st.code ? { 
                 ...s, 
                 price: price, 
-                priceUpdatedAt: Date.now() 
+                priceUpdatedAt: Date.now(),
+                ...((!s.description || !s.description.trim()) && fetchedDescription ? { description: fetchedDescription } : {})
               } : s));
               successCount++;
             } else {

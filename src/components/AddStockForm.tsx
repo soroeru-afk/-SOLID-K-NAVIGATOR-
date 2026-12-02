@@ -4,6 +4,7 @@ import { Category } from '../types';
 import { Language, i18n } from '../i18n';
 import { Theme } from '../App';
 import { getFlattenedCategoryTree } from '../lib/categoryUtils';
+import { normalizeStockCode, parseBulkStockLine } from '../lib/stockUtils';
 
 interface Props {
   categories: Category[];
@@ -26,8 +27,9 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (mode === 'single') {
-      if (!code.trim()) return;
-      onAdd([{ name: name.trim(), code: code.trim(), categoryId }]);
+      const normalizedCode = normalizeStockCode(code);
+      if (!normalizedCode) return;
+      onAdd([{ name: name.trim() || normalizedCode, code: normalizedCode, categoryId }]);
       setName('');
       setCode('');
     } else {
@@ -35,16 +37,16 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
       const lines = bulkText.split('\n').filter(l => l.trim());
       if (lines.length === 0) return;
       
-      const items = lines.map(line => {
-        const parts = line.trim().split(/\s+/);
-        const c = parts[0];
-        const n = parts.slice(1).join(' ') || c;
-        return {
-          name: n,
-          code: c,
+      const items = lines
+        .map(line => parseBulkStockLine(line))
+        .filter((item): item is { code: string; name: string } => item !== null)
+        .map(item => ({
+          name: item.name,
+          code: item.code,
           categoryId
-        };
-      });
+        }));
+
+      if (items.length === 0) return;
       
       onAdd(items);
       setBulkText('');
@@ -101,12 +103,12 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
           {mode === 'single' ? (
             <div className="flex flex-col sm:flex-row items-center gap-2 w-full">
               {/* Code input with inline placeholder */}
-              <div className="w-full sm:w-28 shrink-0">
+              <div className="w-full sm:w-40 shrink-0">
                 <input
                   type="text"
                   value={code}
                   onChange={e => setCode(e.target.value)}
-                  placeholder="コード (7203)"
+                  placeholder="コード (7203 / PLTR)"
                   style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                   className="w-full h-7 px-2.5 bg-base-bg border border-border-main text-text-bright placeholder:text-text-dim/50 text-xs font-mono focus:outline-none focus:border-border-light transition-colors"
                 />
@@ -118,7 +120,7 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="銘柄名 (トヨタ自動車)"
+                  placeholder="銘柄名 (トヨタ自動車 / パランティア)"
                   style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                   className="w-full h-7 px-2.5 bg-base-bg border border-border-main text-text-bright placeholder:text-text-dim/50 text-xs focus:outline-none focus:border-border-light transition-colors"
                 />
@@ -163,7 +165,7 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
               <textarea
                 value={bulkText}
                 onChange={e => setBulkText(e.target.value)}
-                placeholder="7203 トヨタ自動車&#10;8001 伊藤忠商事&#10;..."
+                placeholder="7203 トヨタ自動車&#10;PLTR パランティア・テクノロジーズ&#10;https://us.kabutan.jp/stocks/NVDA エヌビディア"
                 style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                 className="w-full h-16 p-2 bg-base-bg border border-border-main text-text-normal placeholder:text-text-dim/50 focus:outline-none focus:border-border-light transition-colors resize-none tabular-nums text-xs font-mono"
               />

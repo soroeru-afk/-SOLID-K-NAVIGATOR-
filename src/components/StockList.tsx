@@ -14,6 +14,7 @@ import { getCategoryPath, getChildCategories, countStocksInCategory } from '../l
 import { openExternalWindow } from '../lib/windowUtils';
 import { getFolderColorClass } from '../lib/folderUtils';
 import { getPriceLimit } from '../lib/priceLimitUtils';
+import { getStockUrls, getCurrencySymbol, isUsStockCode } from '../lib/stockUtils';
 
 interface Props {
   stocks: Stock[];
@@ -1038,6 +1039,9 @@ export default function StockList({
           <div className={cardGridClass}>
             {filteredStocks.map((st) => {
               const memo = getMemoData(st.code);
+              const stockUrls = getStockUrls(st.code);
+              const currency = getCurrencySymbol(st.code);
+              const isUs = isUsStockCode(st.code);
               const isSelected = selectedIds.has(st.id);
               const isRefreshingThis = refreshingCode === st.code;
               const isDragging = draggingStockIds.includes(st.id);
@@ -1102,12 +1106,12 @@ export default function StockList({
                         </button>
 
                         <a
-                          href={`https://kabutan.jp/stock/?code=${st.code}`}
+                          href={stockUrls.kabutanBase}
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => {
                             e.preventDefault();
-                            openExternalWindow(`https://kabutan.jp/stock/?code=${st.code}`);
+                            openExternalWindow(stockUrls.kabutanBase);
                           }}
                           className={`font-mono font-black tracking-wider px-1.5 py-0.5 border hover:underline transition-colors shrink-0 ${
                             theme === 'paper'
@@ -1119,7 +1123,7 @@ export default function StockList({
                               ? Math.max(9, Math.round(listFontSize * 0.85)) 
                               : Math.max(10, Math.round(listFontSize * 0.9)) 
                           }}
-                          title={`${st.code}（別ウィンドウで株探を開く）`}
+                          title={isUs ? `${st.code}（別ウィンドウで株探米国株を開く）` : `${st.code}（別ウィンドウで株探を開く）`}
                         >
                           {st.code}
                         </a>
@@ -1151,15 +1155,15 @@ export default function StockList({
 
                         {/* Kabutan Chart */}
                         <a
-                          href={`https://kabutan.jp/stock/chart?code=${st.code}`}
+                          href={stockUrls.kabutanChart}
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => {
                             e.preventDefault();
-                            openExternalWindow(`https://kabutan.jp/stock/chart?code=${st.code}`);
+                            openExternalWindow(stockUrls.kabutanChart);
                           }}
                           className={`${buttonSizeClass} flex items-center justify-center bg-base-bg text-text-dim hover:text-text-bright border border-border-main transition-colors shrink-0`}
-                          title="チャート (別ウィンドウで株探を開く)"
+                          title={isUs ? 'チャート (別ウィンドウで株探米国株を開く)' : 'チャート (別ウィンドウで株探を開く)'}
                         >
                           <FileText size={buttonIconSize} />
                         </a>
@@ -1196,16 +1200,16 @@ export default function StockList({
                       ) : (
                         <div className="flex items-baseline justify-between gap-1 min-w-0">
                           <a
-                            href={`https://kabutan.jp/stock/?code=${st.code}`}
+                            href={stockUrls.kabutanBase}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => {
                               e.preventDefault();
-                              openExternalWindow(`https://kabutan.jp/stock/?code=${st.code}`);
+                              openExternalWindow(stockUrls.kabutanBase);
                             }}
                             className="text-text-bright font-black leading-snug tracking-wide hover:underline truncate min-w-0 flex-1"
                             style={{ fontSize: stockFontSize }}
-                            title={`${st.name}（別ウィンドウで株探を開く）`}
+                            title={isUs ? `${st.name}（別ウィンドウで株探米国株を開く）` : `${st.name}（別ウィンドウで株探を開く）`}
                           >
                             {st.name}
                           </a>
@@ -1233,21 +1237,21 @@ export default function StockList({
                               color: priceColor === 'red' ? '#C41414' : undefined
                             }}
                           >
-                            {st.price && st.price !== '?' ? `¥${st.price}` : '---'}
+                            {st.price && st.price !== '?' ? `${currency}${st.price}` : '---'}
                           </span>
                         </div>
 
                         {memo?.targetPrice && (
                           <div className="flex items-baseline gap-1 text-[9px] shrink-0 ml-auto bg-panel-bg px-1.5 py-0.2 border border-border-main/60">
                             <span className="text-text-dim">目標:</span>
-                            <span className="text-text-bright font-bold">¥{memo.targetPrice}</span>
+                            <span className="text-text-bright font-bold">{currency}{memo.targetPrice}</span>
                           </div>
                         )}
                       </div>
 
                       {/* Lower: Limit Range Bar (Cleanly separate line with industrial gauge look) */}
                       {(() => {
-                        const limit = getPriceLimit(st.price);
+                        const limit = isUs ? null : getPriceLimit(st.price);
                         if (!limit) return null;
                         return (
                           <div 
@@ -1513,6 +1517,9 @@ export default function StockList({
             <div className="flex flex-col gap-1 pt-1 min-w-full" style={{ minWidth: totalTableWidth }}>
               {filteredStocks.map((st) => {
                 const memo = getMemoData(st.code);
+                const stockUrls = getStockUrls(st.code);
+                const currency = getCurrencySymbol(st.code);
+                const isUs = isUsStockCode(st.code);
                 const isSelected = selectedIds.has(st.id);
                 const isRefreshingThis = refreshingCode === st.code;
                 const isDragging = draggingStockIds.includes(st.id);
@@ -1567,12 +1574,12 @@ export default function StockList({
                       </button>
 
                       <a
-                        href={`https://kabutan.jp/stock/?code=${st.code}`}
+                        href={stockUrls.kabutanBase}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => {
                           e.preventDefault();
-                          openExternalWindow(`https://kabutan.jp/stock/?code=${st.code}`);
+                          openExternalWindow(stockUrls.kabutanBase);
                         }}
                         className={`font-mono font-bold tracking-widest hover:underline truncate shrink-0 transition-colors ${
                           theme === 'paper'
@@ -1580,7 +1587,7 @@ export default function StockList({
                             : ((theme === 'light' || theme === 'gray') ? 'text-black' : 'text-white')
                         }`}
                         style={{ fontSize: Math.max(10, Math.round(listFontSize * 0.9)) }}
-                        title={`${st.code}（別ウィンドウで株探を開く）`}
+                        title={isUs ? `${st.code}（別ウィンドウで株探米国株を開く）` : `${st.code}（別ウィンドウで株探を開く）`}
                       >
                         {st.code}
                       </a>
@@ -1617,16 +1624,16 @@ export default function StockList({
                         />
                       ) : (
                         <a
-                          href={`https://kabutan.jp/stock/?code=${st.code}`}
+                          href={stockUrls.kabutanBase}
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => {
                             e.preventDefault();
-                            openExternalWindow(`https://kabutan.jp/stock/?code=${st.code}`);
+                            openExternalWindow(stockUrls.kabutanBase);
                           }}
                           className="text-text-bright hover:underline truncate font-bold leading-tight"
                           style={{ fontSize: stockFontSize }}
-                          title={`${st.name}（別ウィンドウで株探を開く）`}
+                          title={isUs ? `${st.name}（別ウィンドウで株探米国株を開く）` : `${st.name}（別ウィンドウで株探を開く）`}
                         >
                           {st.name}
                         </a>
@@ -1640,7 +1647,7 @@ export default function StockList({
                     >
                       {st.price && st.price !== '?' ? (
                         (() => {
-                          const limit = getPriceLimit(st.price);
+                          const limit = isUs ? null : getPriceLimit(st.price);
                           return (
                             <div className="flex flex-col items-end leading-tight overflow-hidden min-w-0">
                               <span 
@@ -1650,7 +1657,7 @@ export default function StockList({
                                   color: priceColor === 'red' ? '#C41414' : undefined 
                                 }}
                               >
-                                ¥{st.price}
+                                {currency}{st.price}
                               </span>
                               {limit && (
                                 <span 

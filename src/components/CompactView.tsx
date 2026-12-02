@@ -9,6 +9,7 @@ import { Theme } from '../App';
 import { tankenCategories } from '../data/tankenData';
 import { openExternalWindow } from '../lib/windowUtils';
 import { getPriceLimit } from '../lib/priceLimitUtils';
+import { getStockUrls, getCurrencySymbol, isUsStockCode } from '../lib/stockUtils';
 
 interface Props {
   categories: Category[];
@@ -456,6 +457,9 @@ export default function CompactView({
               </div>
             ) : (
               stocks.map(stock => {
+                const stockUrls = getStockUrls(stock.code);
+                const currency = getCurrencySymbol(stock.code);
+                const isUs = isUsStockCode(stock.code);
                 return (
                   <div 
                     key={stock.id} 
@@ -471,12 +475,12 @@ export default function CompactView({
                     <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0 pr-2">
                       {/* Chart Link */}
                       <a
-                        href={`https://kabutan.jp/stock/chart?code=${stock.code}`}
+                        href={stockUrls.kabutanChart}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => {
                           e.preventDefault();
-                          openExternalWindow(`https://kabutan.jp/stock/chart?code=${stock.code}`);
+                          openExternalWindow(stockUrls.kabutanChart);
                         }}
                         className={`w-6 h-6 flex items-center justify-center shrink-0 border border-border-main transition-colors rounded-2xs ${
                           (theme === 'light' || theme === 'gray' || theme === 'paper')
@@ -486,22 +490,22 @@ export default function CompactView({
                         style={{
                           backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                         }}
-                        title="株探チャート（別ウィンドウで開く）"
+                        title={isUs ? '株探米国株チャート（別ウィンドウで開く）' : '株探チャート（別ウィンドウで開く）'}
                       >
                         <FileText size={12} />
                       </a>
 
                       {/* Stock Name & Code */}
                       <a
-                        href={`https://kabutan.jp/stock/?code=${stock.code}`}
+                        href={stockUrls.kabutanBase}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => {
                           e.preventDefault();
-                          openExternalWindow(`https://kabutan.jp/stock/?code=${stock.code}`);
+                          openExternalWindow(stockUrls.kabutanBase);
                         }}
                         className="text-text-bright hover:text-[#58a6ff] truncate font-bold transition-colors flex items-center gap-1.5 flex-1 min-w-0"
-                        title={`${stock.name}（別ウィンドウで株探を開く）`}
+                        title={isUs ? `${stock.name}（別ウィンドウで株探米国株を開く）` : `${stock.name}（別ウィンドウで株探を開く）`}
                       >
                         <span 
                           className="truncate font-bold tracking-wide"
@@ -523,7 +527,7 @@ export default function CompactView({
                     {/* Price Display */}
                     <div className="flex items-center gap-2 shrink-0 pl-1">
                       {(() => {
-                        const limit = getPriceLimit(stock.price);
+                        const limit = isUs ? null : getPriceLimit(stock.price);
                         return (
                           <div className="flex flex-col items-end leading-tight font-mono">
                             <span 
@@ -534,7 +538,7 @@ export default function CompactView({
                               }}
                               title={limit ? `制限値幅: ${limit.fullText}` : undefined}
                             >
-                              {stock.price && stock.price !== '?' ? `¥${stock.price}` : (stock.price || '---')}
+                              {stock.price && stock.price !== '?' ? `${currency}${stock.price}` : (stock.price || '---')}
                             </span>
                             {limit && (
                               <span 

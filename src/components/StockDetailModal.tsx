@@ -5,6 +5,7 @@ import { Language, i18n } from '../i18n';
 import { Theme } from '../App';
 import { openExternalWindow } from '../lib/windowUtils';
 import { getPriceLimit } from '../lib/priceLimitUtils';
+import { getStockUrls, getCurrencySymbol, isUsStockCode } from '../lib/stockUtils';
 
 interface Props {
   stock: Stock | null;
@@ -446,12 +447,15 @@ export default function StockDetailModal({
     return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
   };
 
-  const kabutanBaseUrl = `https://kabutan.jp/stock/?code=${stock.code}`;
-  const kabutanChartUrl = `https://kabutan.jp/stock/chart?code=${stock.code}`;
-  const kabutanKessanUrl = `https://kabutan.jp/stock/finance?code=${stock.code}`;
-  const kabutanNewsUrl = `https://kabutan.jp/stock/news?code=${stock.code}`;
-  const yahooFinanceUrl = `https://finance.yahoo.co.jp/quote/${stock.code}.T`;
-  const yahooBbsUrl = `https://finance.yahoo.co.jp/quote/${stock.code}.T/bbs`;
+  const stockUrls = getStockUrls(stock.code);
+  const isUs = isUsStockCode(stock.code);
+  const currency = getCurrencySymbol(stock.code);
+  const kabutanBaseUrl = stockUrls.kabutanBase;
+  const kabutanChartUrl = stockUrls.kabutanChart;
+  const kabutanKessanUrl = stockUrls.kabutanKessan;
+  const kabutanNewsUrl = stockUrls.kabutanNews;
+  const yahooFinanceUrl = stockUrls.yahooFinance;
+  const yahooBbsUrl = stockUrls.yahooBbs;
 
   const maxPrice = history.length > 0 ? Math.max(...history) : null;
   const minPrice = history.length > 0 ? Math.min(...history) : null;
@@ -552,10 +556,10 @@ export default function StockDetailModal({
                 className="text-2xl sm:text-3xl font-black font-mono tracking-tight"
                 style={{ color: priceColor === 'red' ? '#C41414' : undefined }}
               >
-                {stock.price && stock.price !== '?' ? `¥${stock.price}` : '未取得'}
+                {stock.price && stock.price !== '?' ? `${currency}${stock.price}` : '未取得'}
               </div>
               {(() => {
-                const limit = getPriceLimit(stock.price);
+                const limit = isUs ? null : getPriceLimit(stock.price);
                 if (!limit) return null;
                 return (
                   <div 
@@ -581,7 +585,7 @@ export default function StockDetailModal({
                 {t.targetPrice}
               </div>
               <div className="flex items-center gap-1 font-mono text-lg sm:text-xl font-bold text-text-bright">
-                <span>¥</span>
+                <span>{currency}</span>
                 <input
                   type="text"
                   value={targetPrice}
@@ -619,7 +623,7 @@ export default function StockDetailModal({
               {isEditingBwp ? (
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center gap-1 font-mono text-sm font-bold text-text-bright">
-                    <span>¥</span>
+                    <span>{currency}</span>
                     <input
                       type="text"
                       value={bwpPriceInput}
@@ -686,7 +690,7 @@ export default function StockDetailModal({
                     className="text-lg sm:text-xl font-bold font-mono text-text-bright cursor-pointer hover:text-text-bright transition-colors"
                     title="クリックして買値を編集"
                   >
-                    ¥{bwp.price}
+                    {currency}{bwp.price}
                   </div>
                   {bwp.setAt && (
                     <div className="text-[11px] text-text-dim truncate mt-0.5">{bwp.setAt}</div>
@@ -714,11 +718,11 @@ export default function StockDetailModal({
                 </div>
                 <div className="text-sm sm:text-base font-mono font-black text-text-bright">
                   <span className="text-text-dim text-xs font-normal mr-1">高値:</span>
-                  ¥{maxPrice?.toLocaleString()}
+                  {currency}{maxPrice?.toLocaleString()}
                 </div>
                 <div className="text-sm sm:text-base font-mono font-bold text-text-dim mt-0.5">
                   <span className="text-text-dim/70 text-xs font-normal mr-1">安値:</span>
-                  ¥{minPrice?.toLocaleString()}
+                  {currency}{minPrice?.toLocaleString()}
                 </div>
               </div>
             )}
@@ -1170,7 +1174,7 @@ export default function StockDetailModal({
               <div className="flex items-center gap-2 overflow-x-auto py-1 font-mono text-xs text-text-dim">
                 {history.slice(-15).reverse().map((h, i) => (
                   <span key={i} className="px-2.5 py-1 bg-base-bg border border-border-main shrink-0 text-text-normal font-bold">
-                    ¥{h.toLocaleString()}
+                    {currency}{h.toLocaleString()}
                   </span>
                 ))}
               </div>
