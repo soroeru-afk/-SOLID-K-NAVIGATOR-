@@ -378,7 +378,7 @@ export default function MarketDataView({
                       key={link.id} 
                       className="group flex flex-col justify-between border border-border-main p-3.5 hover:border-border-light transition-all relative shadow-sm"
                       style={{
-                        backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                        backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                       }}
                     >
                       {isEditing ? (
@@ -538,7 +538,7 @@ export default function MarketDataView({
               <div 
                 className="flex flex-col border border-border-main divide-y divide-border-main"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
               >
                 {filteredLinks.map((link, idx) => {
@@ -744,7 +744,7 @@ export default function MarketDataView({
                     key={category.id} 
                     className="flex flex-col border border-border-main"
                     style={{
-                      backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                      backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                     }}
                   >
                     <div className="px-4 py-2.5 font-bold text-xs flex items-center justify-between bg-border-main/50 border-b border-border-main text-text-bright">

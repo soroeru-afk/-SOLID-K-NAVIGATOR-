@@ -107,7 +107,7 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                   value={code}
                   onChange={e => setCode(e.target.value)}
                   placeholder="コード (7203)"
-                  style={{ backgroundColor: theme === 'paper' ? '#FFFFFF' : undefined }}
+                  style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                   className="w-full h-7 px-2.5 bg-base-bg border border-border-main text-text-bright placeholder:text-text-dim/50 text-xs font-mono focus:outline-none focus:border-border-light transition-colors"
                 />
               </div>
@@ -119,7 +119,7 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="銘柄名 (トヨタ自動車)"
-                  style={{ backgroundColor: theme === 'paper' ? '#FFFFFF' : undefined }}
+                  style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                   className="w-full h-7 px-2.5 bg-base-bg border border-border-main text-text-bright placeholder:text-text-dim/50 text-xs focus:outline-none focus:border-border-light transition-colors"
                 />
               </div>
@@ -148,7 +148,9 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                 className={`w-full sm:w-auto h-7 px-3.5 text-xs font-bold shrink-0 tracking-wider flex items-center justify-center gap-1.5 transition-colors ${
                   theme === 'paper'
                     ? 'bg-[#d95430] hover:bg-[#c24523] text-white border border-[#c24523] shadow-xs'
-                    : 'bg-border-main hover:bg-border-light text-text-bright border border-border-light'
+                    : theme === 'gray'
+                      ? 'bg-white hover:bg-[#f0f0f0] text-text-bright border border-border-light shadow-2xs'
+                      : 'bg-border-main hover:bg-border-light text-text-bright border border-border-light'
                 }`}
               >
                 <Plus size={13} className={theme === 'paper' ? 'text-white' : undefined} />
@@ -162,7 +164,7 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                 value={bulkText}
                 onChange={e => setBulkText(e.target.value)}
                 placeholder="7203 トヨタ自動車&#10;8001 伊藤忠商事&#10;..."
-                style={{ backgroundColor: theme === 'paper' ? '#FFFFFF' : undefined }}
+                style={{ backgroundColor: (theme === 'paper' || theme === 'gray') ? '#FFFFFF' : undefined }}
                 className="w-full h-16 p-2 bg-base-bg border border-border-main text-text-normal placeholder:text-text-dim/50 focus:outline-none focus:border-border-light transition-colors resize-none tabular-nums text-xs font-mono"
               />
               <div className="flex justify-between items-center gap-2">
@@ -187,7 +189,9 @@ export default function AddStockForm({ categories, onAdd, language, theme = 'pap
                   className={`h-7 px-3.5 text-xs font-bold tracking-wider flex items-center gap-1.5 transition-colors ${
                     theme === 'paper'
                       ? 'bg-[#d95430] hover:bg-[#c24523] text-white border border-[#c24523] shadow-xs'
-                      : 'bg-border-main hover:bg-border-light text-text-bright border border-border-light'
+                      : theme === 'gray'
+                        ? 'bg-white hover:bg-[#f0f0f0] text-text-bright border border-border-light shadow-2xs'
+                        : 'bg-border-main hover:bg-border-light text-text-bright border border-border-light'
                   }`}
                 >
                   <Database size={12} className={theme === 'paper' ? 'text-white' : undefined} /> {t.extractAllocate}

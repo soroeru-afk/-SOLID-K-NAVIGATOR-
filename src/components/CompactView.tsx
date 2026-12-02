@@ -460,12 +460,12 @@ export default function CompactView({
                   <div 
                     key={stock.id} 
                     className={`group flex items-center justify-between border px-2.5 py-1.5 hover:border-border-light transition-colors rounded-xs ${
-                      (theme === 'light' || theme === 'paper')
-                        ? 'bg-white border-border-main shadow-2xs hover:bg-[#FAF9F5]'
+                      (theme === 'light' || theme === 'gray' || theme === 'paper')
+                        ? `bg-white border-border-main shadow-2xs ${theme === 'paper' ? 'hover:bg-[#FAF9F5]' : 'hover:bg-[#f4f4f4]'}`
                         : 'bg-base-bg/70 border-border-main/70 hover:bg-border-main/30'
                     }`}
                     style={{
-                      backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                      backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                     }}
                   >
                     <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0 pr-2">
@@ -479,12 +479,12 @@ export default function CompactView({
                           openExternalWindow(`https://kabutan.jp/stock/chart?code=${stock.code}`);
                         }}
                         className={`w-6 h-6 flex items-center justify-center shrink-0 border border-border-main transition-colors rounded-2xs ${
-                          (theme === 'light' || theme === 'paper')
+                          (theme === 'light' || theme === 'gray' || theme === 'paper')
                             ? 'bg-white text-text-dim hover:bg-border-main/20 hover:text-text-bright'
                             : 'bg-panel-bg text-text-dim hover:bg-border-light hover:text-text-bright'
                         }`}
                         style={{
-                          backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                          backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                         }}
                         title="株探チャート（別ウィンドウで開く）"
                       >
@@ -511,7 +511,7 @@ export default function CompactView({
                         </span>
                         <span 
                           className={`tabular-nums shrink-0 font-mono ${
-                            (theme === 'light' || theme === 'paper') ? 'text-black' : 'text-text-dim group-hover:text-text-bright'
+                            (theme === 'light' || theme === 'gray' || theme === 'paper') ? 'text-black' : 'text-text-dim group-hover:text-text-bright'
                           }`}
                           style={{ fontSize: Math.max(9, Math.round(syncedListFontSize * 0.85)) }}
                         >

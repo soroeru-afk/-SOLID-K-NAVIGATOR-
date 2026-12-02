@@ -14,14 +14,14 @@ import { enrichedPreset } from './data/enrichedPreset';
 import { getAllDescendantCategoryIds } from './lib/categoryUtils';
 import { safeFetch } from './lib/apiUtils';
 
-export type Theme = 'light' | 'dark' | 'black' | 'red' | 'paper';
+export type Theme = 'light' | 'gray' | 'dark' | 'black' | 'red' | 'paper';
 export type FontType = 'mono' | 'gothic' | 'meiryo' | 'maru';
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(
     () => {
       const saved = localStorage.getItem('knav_theme') as Theme;
-      return (saved === 'light' || saved === 'dark' || saved === 'black' || saved === 'red' || saved === 'paper') ? saved : 'paper';
+      return (saved === 'light' || saved === 'gray' || saved === 'dark' || saved === 'black' || saved === 'red' || saved === 'paper') ? saved : 'paper';
     }
   );
 
@@ -33,7 +33,8 @@ export default function App() {
     let themeColorHex = '#0a0d12'; // default black
     if (theme === 'dark') themeColorHex = '#0d131f';
     else if (theme === 'red') themeColorHex = '#0d0404';
-    else if (theme === 'light') themeColorHex = '#e2e8f0';
+    else if (theme === 'light') themeColorHex = '#ebebeb';
+    else if (theme === 'gray') themeColorHex = '#c7c7c7';
     else if (theme === 'paper') themeColorHex = '#F2EFE6';
 
     let metaTheme = document.querySelector('meta[name="theme-color"]');

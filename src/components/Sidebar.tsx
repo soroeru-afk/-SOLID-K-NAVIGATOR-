@@ -578,7 +578,9 @@ export default function Sidebar({
 
             {isFetchingAll ? (
               <div className="mt-1.5 flex items-center gap-1.5">
-                <div className="flex-1 h-7 flex items-center justify-center gap-1.5 border border-border-light text-text-bright bg-base-bg font-bold text-[11px]">
+                <div className={`flex-1 h-7 flex items-center justify-center gap-1.5 border border-border-light text-text-bright font-bold text-[11px] ${
+                  theme === 'gray' ? 'bg-white' : 'bg-base-bg'
+                }`}>
                   <Activity size={12} className="animate-pulse shrink-0 text-text-dim" />
                   <span className="truncate">{t.fetching} {fetchProgress?.current}/{fetchProgress?.total}</span>
                 </div>
@@ -586,7 +588,9 @@ export default function Sidebar({
                   <button
                     type="button"
                     onClick={onStopFetch}
-                    className="h-7 px-2.5 flex items-center justify-center gap-1 border border-border-light text-text-dim hover:text-text-bright hover:bg-border-main font-bold text-[11px] transition-colors shrink-0"
+                    className={`h-7 px-2.5 flex items-center justify-center gap-1 border border-border-light text-text-dim hover:text-text-bright font-bold text-[11px] transition-colors shrink-0 ${
+                      theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'hover:bg-border-main'
+                    }`}
                     title="取得処理を停止"
                   >
                     <Square size={11} className="fill-current" />
@@ -597,7 +601,11 @@ export default function Sidebar({
             ) : (
               <button 
                 onClick={onFetchAll} 
-                className="mt-1.5 w-full h-7 flex items-center justify-center gap-2 border border-border-main text-text-bright bg-base-bg hover:bg-border-main/50 hover:border-border-light transition-colors font-bold text-[11px]"
+                className={`mt-1.5 w-full h-7 flex items-center justify-center gap-2 border border-border-main text-text-bright hover:border-border-light transition-colors font-bold text-[11px] ${
+                  theme === 'gray'
+                    ? 'bg-white hover:bg-[#f0f0f0] shadow-2xs'
+                    : 'bg-base-bg hover:bg-border-main/50'
+                }`}
               >
                 <Activity size={12} className="text-text-dim" /> {t.fetchAll}
               </button>
@@ -622,7 +630,9 @@ export default function Sidebar({
                 className={`w-full h-7 flex items-center justify-center gap-2 border text-xs font-bold shrink-0 transition-colors ${
                   theme === 'paper'
                     ? 'bg-[#73634F] hover:bg-[#85735c] text-white border-[#8e7d69] shadow-xs'
-                    : 'border-border-light hover:bg-border-main text-text-bright'
+                    : theme === 'gray'
+                      ? 'bg-white hover:bg-[#f0f0f0] border-border-main hover:border-border-light text-text-bright shadow-2xs'
+                      : 'border-border-light hover:bg-border-main text-text-bright'
                 }`}
               >
                 <Plus size={12} className={theme === 'paper' ? 'text-white' : undefined} /> {t.newDir}
@@ -664,10 +674,10 @@ export default function Sidebar({
             {/* Tree & Links White Container (Link Manager style) */}
             <div 
               className={`flex-1 min-h-0 border border-border-main p-1.5 flex flex-col gap-1 overflow-y-auto overflow-x-hidden scrollbar-thin ${
-                (theme === 'light' || theme === 'paper') ? 'bg-white' : 'bg-base-bg/30'
+                (theme === 'light' || theme === 'gray' || theme === 'paper') ? 'bg-white' : 'bg-base-bg/30'
               }`}
               style={{
-                backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
               }}
             >
               {/* STOCK MARKET DATA */}
@@ -703,7 +713,9 @@ export default function Sidebar({
               </div>
 
               {isMarketDataOpen && (
-                <div className="flex flex-col mt-1 mb-2 border border-border-main/60 bg-base-bg/60 p-2 rounded-xs">
+                <div className={`flex flex-col mt-1 mb-2 border p-2 rounded-xs ${
+                  theme === 'gray' ? 'border-border-main bg-white' : 'border-border-main/60 bg-base-bg/60'
+                }`}>
                   {/* Top Bar with Main Screen Open Button */}
                   <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-border-main/50 text-[10px]">
                     <span className="text-text-normal font-bold">市場データ・リンク</span>
@@ -722,8 +734,14 @@ export default function Sidebar({
                       onClick={() => setMarketTab('links')}
                       className={`py-1 text-center font-bold transition-colors rounded-xs ${
                         marketTab === 'links'
-                          ? (theme === 'paper' ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs' : 'bg-border-main text-text-bright border border-border-light/50 shadow-xs')
-                          : 'text-text-normal hover:text-text-bright bg-panel-bg'
+                          ? (theme === 'paper'
+                              ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs'
+                              : theme === 'gray'
+                                ? 'bg-[#e0e0e0] text-[#111111] border border-border-light shadow-2xs'
+                                : 'bg-border-main text-text-bright border border-border-light/50 shadow-xs')
+                          : (theme === 'gray'
+                              ? 'text-text-dim hover:text-text-bright bg-white hover:bg-[#f4f4f4] border border-border-main/60'
+                              : 'text-text-normal hover:text-text-bright bg-panel-bg')
                       }`}
                     >
                       リンク
@@ -732,8 +750,14 @@ export default function Sidebar({
                       onClick={() => setMarketTab('tanken')}
                       className={`py-1 text-center font-bold transition-colors rounded-xs ${
                         marketTab === 'tanken'
-                          ? (theme === 'paper' ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs' : 'bg-border-main text-text-bright border border-border-light/50 shadow-xs')
-                          : 'text-text-normal hover:text-text-bright bg-panel-bg'
+                          ? (theme === 'paper'
+                              ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs'
+                              : theme === 'gray'
+                                ? 'bg-[#e0e0e0] text-[#111111] border border-border-light shadow-2xs'
+                                : 'bg-border-main text-text-bright border border-border-light/50 shadow-xs')
+                          : (theme === 'gray'
+                              ? 'text-text-dim hover:text-text-bright bg-white hover:bg-[#f4f4f4] border border-border-main/60'
+                              : 'text-text-normal hover:text-text-bright bg-panel-bg')
                       }`}
                     >
                       銘柄探検
@@ -742,7 +766,9 @@ export default function Sidebar({
 
                   {/* Tab 1: 市場リンク */}
                   {marketTab === 'links' && (
-                    <div className="flex flex-col gap-1 max-h-[280px] overflow-y-auto overflow-x-hidden pr-1 scrollbar-thin">
+                    <div className={`flex flex-col gap-1 max-h-[280px] overflow-y-auto overflow-x-hidden pr-1 scrollbar-thin ${
+                      theme === 'gray' ? 'bg-white' : ''
+                    }`}>
                       <div className="flex items-center justify-between px-1 pb-1 text-[9px] text-text-normal border-b border-border-main/30">
                         <span>クイックリンク ({marketLinks.length})</span>
                         <button
@@ -763,7 +789,9 @@ export default function Sidebar({
                             e.preventDefault();
                             openExternalWindow(link.url);
                           }}
-                          className="flex items-center justify-between text-text-normal hover:text-text-bright hover:bg-border-main/50 px-2 py-1 rounded transition-colors group min-w-0 w-full"
+                          className={`flex items-center justify-between text-text-normal hover:text-text-bright px-2 py-1 rounded transition-colors group min-w-0 w-full ${
+                            theme === 'gray' ? 'hover:bg-[#f0f0f0]' : 'hover:bg-border-main/50'
+                          }`}
                           title={`${link.title}（別ウィンドウで開く）`}
                         >
                           <span className="truncate pr-1 font-medium min-w-0 flex-1" style={{ fontSize: Math.max(11, sidebarFontSize - 1) }}>{link.title}</span>
@@ -775,7 +803,7 @@ export default function Sidebar({
 
                   {/* Tab 2: 銘柄探検 */}
                   {marketTab === 'tanken' && (
-                    <div className="flex flex-col gap-1.5">
+                    <div className={`flex flex-col gap-1.5 ${theme === 'gray' ? 'bg-white' : ''}`}>
                       {/* Sub tab & Fullscreen button */}
                       <div className="flex items-center justify-between gap-1 text-[10px]">
                         <div className="flex items-center gap-1 flex-1">
@@ -783,8 +811,14 @@ export default function Sidebar({
                             onClick={() => setTankenSubTab('fundamentals')}
                             className={`flex-1 py-0.5 text-center font-bold rounded-xs transition-colors text-[10px] ${
                               tankenSubTab === 'fundamentals'
-                                ? (theme === 'paper' ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs' : 'bg-border-main text-text-bright border border-border-light/50')
-                                : 'text-text-normal hover:text-text-bright bg-panel-bg'
+                                ? (theme === 'paper'
+                                    ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs'
+                                    : theme === 'gray'
+                                      ? 'bg-[#e0e0e0] text-[#111111] border border-border-light'
+                                      : 'bg-border-main text-text-bright border border-border-light/50')
+                                : (theme === 'gray'
+                                    ? 'text-text-dim hover:text-text-bright bg-white hover:bg-[#f4f4f4] border border-border-main/60'
+                                    : 'text-text-normal hover:text-text-bright bg-panel-bg')
                             }`}
                           >
                             ファンダ
@@ -793,8 +827,14 @@ export default function Sidebar({
                             onClick={() => setTankenSubTab('technicals')}
                             className={`flex-1 py-0.5 text-center font-bold rounded-xs transition-colors text-[10px] ${
                               tankenSubTab === 'technicals'
-                                ? (theme === 'paper' ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs' : 'bg-border-main text-text-bright border border-border-light/50')
-                                : 'text-text-normal hover:text-text-bright bg-panel-bg'
+                                ? (theme === 'paper'
+                                    ? 'bg-[#d95430] text-white border border-[#c24523] shadow-xs'
+                                    : theme === 'gray'
+                                      ? 'bg-[#e0e0e0] text-[#111111] border border-border-light'
+                                      : 'bg-border-main text-text-bright border border-border-light/50')
+                                : (theme === 'gray'
+                                    ? 'text-text-dim hover:text-text-bright bg-white hover:bg-[#f4f4f4] border border-border-main/60'
+                                    : 'text-text-normal hover:text-text-bright bg-panel-bg')
                             }`}
                           >
                             テクニカル
@@ -802,7 +842,9 @@ export default function Sidebar({
                         </div>
                         <button
                           onClick={() => onSelectCategory('MARKET_DATA_TANKEN')}
-                          className="px-1.5 py-0.5 bg-panel-bg hover:bg-border-main border border-border-main text-text-normal hover:text-text-bright flex items-center gap-1 rounded-xs transition-colors text-[10px]"
+                          className={`px-1.5 py-0.5 border border-border-main text-text-normal hover:text-text-bright flex items-center gap-1 rounded-xs transition-colors text-[10px] ${
+                            theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-panel-bg hover:bg-border-main'
+                          }`}
                           title="メイン画面で2列表示"
                         >
                           <Maximize2 size={10} />
@@ -811,7 +853,9 @@ export default function Sidebar({
                       </div>
 
                       {/* Links list */}
-                      <div className="flex flex-col gap-2 max-h-[280px] overflow-y-auto overflow-x-hidden pr-1 scrollbar-thin pt-1">
+                      <div className={`flex flex-col gap-2 max-h-[280px] overflow-y-auto overflow-x-hidden pr-1 scrollbar-thin pt-1 ${
+                        theme === 'gray' ? 'bg-white' : ''
+                      }`}>
                         {(tankenCategories.find(c => c.id === tankenSubTab)?.groups || []).map((group, gIdx) => (
                           <div key={gIdx} className="space-y-0.5">
                             <div className="text-[10px] font-bold px-1 py-0.5 flex items-center gap-1 border-b border-border-main/50 text-text-bright">
@@ -828,7 +872,9 @@ export default function Sidebar({
                                   e.preventDefault();
                                   openExternalWindow(item.url);
                                 }}
-                                className="group flex items-center justify-between px-2 py-0.5 text-text-normal hover:text-text-bright hover:bg-border-main/50 rounded transition-colors min-w-0 w-full"
+                                className={`group flex items-center justify-between px-2 py-0.5 text-text-normal hover:text-text-bright rounded transition-colors min-w-0 w-full ${
+                                  theme === 'gray' ? 'hover:bg-[#f0f0f0]' : 'hover:bg-border-main/50'
+                                }`}
                                 title={`${item.title}（別ウィンドウで開く）`}
                               >
                                 <span className="truncate group-hover:underline font-medium min-w-0 flex-1" style={{ fontSize: Math.max(11, sidebarFontSize - 1) }}>{item.title}</span>
@@ -937,17 +983,17 @@ export default function Sidebar({
             
             {isDataManagementOpen && (
               <div className="flex flex-col gap-1.5 pt-2 animate-in fade-in slide-in-from-top-1 duration-150">
-                <button onClick={onExportJson} className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs group">
+                <button onClick={onExportJson} className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}>
                   <Download size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" /> {t.exportJson}
                 </button>
-                <button onClick={() => jsonInputRef.current?.click()} className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs group">
+                <button onClick={() => jsonInputRef.current?.click()} className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}>
                   <FileCode size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" /> {t.importJson}
                 </button>
 
                 <button 
                   type="button"
                   onClick={onDownloadEnrichedData} 
-                  className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs mt-1 cursor-pointer group"
+                  className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs mt-1 cursor-pointer group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}
                   title={`最新プリセット（全${presetStocksCount}銘柄・概要付き）のJSONファイルを保存`}
                 >
                   <Download size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" />
@@ -957,7 +1003,7 @@ export default function Sidebar({
                 <button 
                   type="button"
                   onClick={() => setIsProxyModalOpen(true)} 
-                  className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs cursor-pointer group"
+                  className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs cursor-pointer group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}
                   title="GitHub Pagesや外部環境用の株価取得API / プロキシURL設定"
                 >
                   <Globe size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" />
@@ -968,7 +1014,7 @@ export default function Sidebar({
                   <button 
                     type="button"
                     onClick={onFillMissingDescriptions} 
-                    className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs font-bold group cursor-pointer"
+                    className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs font-bold group cursor-pointer ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}
                     title="現在登録されている銘柄の中で詳細情報（企業概要）が未登録のものに、プリセットから自動補完・登録します"
                   >
                     <FileText size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" />
@@ -979,7 +1025,7 @@ export default function Sidebar({
                 {onLoadEnrichedData && (
                   <button 
                     onClick={() => setIsRestoreConfirmOpen(true)} 
-                    className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs font-bold group"
+                    className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs font-bold group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}
                     title={`最新プリセット（全${presetStocksCount}銘柄・概要付き）へ復元します（確認画面が開きます）`}
                   >
                     <Sparkles size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" />
@@ -987,7 +1033,7 @@ export default function Sidebar({
                   </button>
                 )}
 
-                <button onClick={onResetData} className="w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main text-text-dim bg-base-bg hover:text-text-bright hover:border-border-light transition-colors text-xs mt-1 group">
+                <button onClick={onResetData} className={`w-full h-7 flex items-center justify-start px-2.5 gap-2 border border-border-main hover:text-text-bright hover:border-border-light transition-colors text-xs mt-1 group ${theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'}`}>
                   <Trash2 size={11} className="shrink-0 text-text-dim group-hover:text-text-bright transition-colors" /> {t.resetData}
                 </button>
               </div>

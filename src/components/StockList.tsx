@@ -624,6 +624,7 @@ export default function StockList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={language === 'EN' ? 'Search in this folder...' : 'このフォルダー内を検索...'}
+            style={{ backgroundColor: theme === 'gray' ? '#FFFFFF' : undefined }}
             className="w-full h-7 px-2.5 pr-7 bg-base-bg border border-border-main text-text-normal text-[11px] placeholder:text-text-dim/50 focus:outline-none focus:border-border-light transition-colors"
           />
           {searchQuery && (
@@ -639,7 +640,11 @@ export default function StockList({
 
       {/* CATEGORIES / SUB-CATEGORIES Grid Cards (Solid Bookmark Link Manager Style) */}
       {(gridCategories.length > 0 || isQuickAddingSubCat || (activeCategory && activeCategory !== 'UNASSIGNED')) && (
-        <div className="mb-2.5 shrink-0 border border-border-main/60 bg-base-bg/30 p-2">
+        <div className={`mb-2.5 shrink-0 border p-2 ${
+          theme === 'gray'
+            ? 'border-border-main bg-[#e8e8e8]'
+            : 'border-border-main/60 bg-base-bg/30'
+        }`}>
           {/* Header with Title, Count, Add Button, and COLLAPSE / EXPAND Toggle */}
           <div className="flex items-center justify-between text-[10px] font-bold text-text-dim uppercase tracking-wider">
             <div className="flex items-center gap-2">
@@ -651,7 +656,9 @@ export default function StockList({
               {onAddCategory && !isQuickAddingSubCat && (
                 <button
                   onClick={() => setIsQuickAddingSubCat(true)}
-                  className="px-1.5 py-0.2 bg-base-bg border border-border-main hover:border-border-light text-text-dim hover:text-text-bright transition-colors text-[9px] font-bold flex items-center gap-1 normal-case tracking-normal"
+                  className={`px-1.5 py-0.2 border border-border-main hover:border-border-light hover:text-text-bright transition-colors text-[9px] font-bold flex items-center gap-1 normal-case tracking-normal ${
+                    theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'bg-base-bg text-text-dim'
+                  }`}
                 >
                   <FolderPlus size={10} className={`shrink-0 ${getFolderColorClass(folderColor, false, false)}`} />
                   <span>{activeCategory ? (language === 'EN' ? '+ Sub-category' : '+ 子カテゴリー') : (language === 'EN' ? '+ Category' : '+ カテゴリー')}</span>
@@ -662,7 +669,9 @@ export default function StockList({
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleCategoriesCollapse}
-                className="flex items-center gap-1 text-[9px] font-bold text-text-dim hover:text-text-bright px-1.5 py-0.5 border border-border-main hover:border-border-light bg-base-bg transition-colors"
+                className={`flex items-center gap-1 text-[9px] font-bold hover:text-text-bright px-1.5 py-0.5 border border-border-main hover:border-border-light transition-colors ${
+                  theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0] text-text-normal' : 'text-text-dim bg-base-bg'
+                }`}
                 title={isCategoriesCollapsed ? (language === 'EN' ? 'Expand categories' : 'カテゴリーを展開') : (language === 'EN' ? 'Collapse categories' : 'カテゴリーを折りたたむ')}
               >
                 {isCategoriesCollapsed ? (
@@ -719,10 +728,14 @@ export default function StockList({
                     onDragOver={(e) => handleCategoryDragOver(e, cat.id)}
                     onDragLeave={(e) => handleCategoryDragLeave(e, cat.id)}
                     onDrop={(e) => handleCategoryDrop(e, cat.id)}
-                    className={`group flex items-center justify-between px-3 py-1.5 bg-base-bg border text-left transition-colors h-9 shadow-xs ${
-                      isDragTarget 
-                        ? 'border-border-light bg-border-main/40 ring-1 ring-border-light' 
-                        : 'border-border-main hover:border-border-light hover:bg-border-main/30'
+                    className={`group flex items-center justify-between px-3 py-1.5 border text-left transition-colors h-9 shadow-xs ${
+                      theme === 'gray'
+                        ? (isDragTarget
+                            ? 'border-border-light bg-[#e0e0e0] ring-1 ring-border-light'
+                            : 'bg-white border-border-main hover:border-border-light hover:bg-[#f4f4f4]')
+                        : (isDragTarget
+                            ? 'bg-base-bg border-border-light bg-border-main/40 ring-1 ring-border-light'
+                            : 'bg-base-bg border-border-main hover:border-border-light hover:bg-border-main/30')
                     }`}
                   >
                     <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
@@ -734,7 +747,9 @@ export default function StockList({
                         {cat.name}
                       </span>
                     </div>
-                    <span className="px-1.5 py-0.2 bg-panel-bg border border-border-main text-text-dim text-[10px] font-mono font-bold shrink-0 ml-2">
+                    <span className={`px-1.5 py-0.2 border border-border-main text-[10px] font-mono font-bold shrink-0 ml-2 ${
+                      theme === 'gray' ? 'bg-[#f0f0f0] text-text-normal' : 'bg-panel-bg text-text-dim'
+                    }`}>
                       {cat.count}
                     </span>
                   </button>
@@ -779,7 +794,9 @@ export default function StockList({
                       setSelectedIds(new Set());
                       setLastSelectedId(null);
                     }}
-                    className="h-6 px-2 bg-base-bg border border-border-main hover:border-border-light text-text-dim hover:text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+                    className={`h-6 px-2 border border-border-main hover:border-border-light text-text-dim hover:text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                      theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+                    }`}
                     title={language === 'EN' ? 'Cancel selection' : '選択を解除'}
                   >
                     <X size={11} />
@@ -788,7 +805,9 @@ export default function StockList({
 
                   {/* Reorder Buttons (Top / Up / Down / Bottom) */}
                   {onMoveStock && (
-                    <div className="h-6 inline-flex items-stretch border border-border-main bg-base-bg divide-x divide-border-main box-border" title={language === 'EN' ? 'Reorder selected' : '選択した銘柄を並び替え'}>
+                    <div className={`h-6 inline-flex items-stretch border border-border-main divide-x divide-border-main box-border ${
+                      theme === 'gray' ? 'bg-white' : 'bg-base-bg'
+                    }`} title={language === 'EN' ? 'Reorder selected' : '選択した銘柄を並び替え'}>
                       <button
                         onClick={() => handleBatchMove('top')}
                         className="px-1.5 flex items-center justify-center text-text-dim hover:text-text-bright hover:bg-border-main/50 transition-colors"
@@ -831,7 +850,9 @@ export default function StockList({
                           setEditName(targetStock.name);
                         }
                       }}
-                      className="h-6 px-2 bg-base-bg border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+                      className={`h-6 px-2 border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                        theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+                      }`}
                       title={t.edit}
                     >
                       <Pencil size={11} />
@@ -846,7 +867,9 @@ export default function StockList({
                       setMovingMode('move');
                       setMovingStocks(targets);
                     }}
-                    className="h-6 px-2 bg-base-bg border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+                    className={`h-6 px-2 border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                      theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+                    }`}
                     title={language === 'EN' ? 'Move selected stocks to another category' : '選択した銘柄を別のカテゴリーに移動'}
                   >
                     <FolderInput size={12} />
@@ -861,7 +884,9 @@ export default function StockList({
                         setMovingMode('shortcut');
                         setMovingStocks(targets);
                       }}
-                      className="h-6 px-2 bg-base-bg border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+                      className={`h-6 px-2 border border-border-main hover:border-border-light text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                        theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+                      }`}
                       title={language === 'EN' ? 'Create shortcut in another category (synchronized)' : '別カテゴリーにショートカットを作成（実体と完全同期）'}
                     >
                       <CornerUpRight size={12} />
@@ -871,7 +896,9 @@ export default function StockList({
 
                   <button 
                     onClick={handleDelete}
-                    className="h-6 px-2 bg-base-bg border border-border-main hover:border-[#ff7b72] text-[#ff7b72] hover:text-[#ff9b94] text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+                    className={`h-6 px-2 border border-border-main hover:border-[#ff7b72] text-[#ff7b72] hover:text-[#ff9b94] text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                      theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+                    }`}
                   >
                     <Trash2 size={12} /> {t.delete}
                   </button>
@@ -888,7 +915,9 @@ export default function StockList({
               {/* Columns Selector: 2, 3, 4, 5 */}
               <div className="flex items-center gap-1 text-[10px] text-text-dim">
                 <span className="font-bold hidden sm:inline font-mono">列:</span>
-                <div className="h-6 inline-flex items-stretch border border-border-main bg-base-bg divide-x divide-border-main box-border">
+                <div className={`h-6 inline-flex items-stretch border border-border-main divide-x divide-border-main box-border ${
+                  theme === 'gray' ? 'bg-white' : 'bg-base-bg'
+                }`}>
                   {([2, 3, 4, 5] as const).map(cols => (
                     <button
                       key={cols}
@@ -896,8 +925,8 @@ export default function StockList({
                       onClick={() => handleCardColumnsChange(cols)}
                       className={`px-1.5 sm:px-2 font-mono font-bold flex items-center justify-center transition-colors text-[10px] ${
                         cardColumns === cols
-                          ? 'bg-border-main text-text-bright'
-                          : 'text-text-dim hover:text-text-normal'
+                          ? (theme === 'gray' ? 'bg-[#e0e0e0] text-[#111111]' : 'bg-border-main text-text-bright')
+                          : (theme === 'gray' ? 'text-text-dim hover:text-text-bright hover:bg-[#f4f4f4]' : 'text-text-dim hover:text-text-normal')
                       }`}
                       title={`横${cols}列表示`}
                     >
@@ -910,7 +939,9 @@ export default function StockList({
               {/* Card Density / Size: 小 / 中 / 大 */}
               <div className="flex items-center gap-1 text-[10px] text-text-dim">
                 <span className="font-bold hidden sm:inline font-mono">サイズ:</span>
-                <div className="h-6 inline-flex items-stretch border border-border-main bg-base-bg divide-x divide-border-main box-border">
+                <div className={`h-6 inline-flex items-stretch border border-border-main divide-x divide-border-main box-border ${
+                  theme === 'gray' ? 'bg-white' : 'bg-base-bg'
+                }`}>
                   {(['compact', 'normal', 'large'] as const).map(density => {
                     const label = density === 'compact' ? '小' : density === 'normal' ? '中' : '大';
                     const title = density === 'compact' ? 'コンパクト（高密度）' : density === 'normal' ? '標準サイズ' : 'ラージ（ゆったり）';
@@ -921,8 +952,8 @@ export default function StockList({
                         onClick={() => handleCardDensityChange(density)}
                         className={`px-1.5 sm:px-2 font-bold flex items-center justify-center transition-colors text-[10px] ${
                           cardDensity === density
-                            ? 'bg-border-main text-text-bright'
-                            : 'text-text-dim hover:text-text-normal'
+                            ? (theme === 'gray' ? 'bg-[#e0e0e0] text-[#111111]' : 'bg-border-main text-text-bright')
+                            : (theme === 'gray' ? 'text-text-dim hover:text-text-bright hover:bg-[#f4f4f4]' : 'text-text-dim hover:text-text-normal')
                         }`}
                         title={title}
                       >
@@ -939,7 +970,9 @@ export default function StockList({
             <button
               type="button"
               onClick={handleResetAllWidths}
-              className="h-6 px-2 bg-base-bg border border-border-main hover:border-border-light text-text-dim hover:text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border"
+              className={`h-6 px-2 border border-border-main hover:border-border-light text-text-dim hover:text-text-bright text-[10px] font-bold inline-flex items-center gap-1 transition-colors box-border ${
+                theme === 'gray' ? 'bg-white hover:bg-[#f0f0f0]' : 'bg-base-bg'
+              }`}
               title={language === 'EN' ? 'Reset column widths to default' : '列幅を初期状態にリセット'}
             >
               <RotateCcw size={11} />
@@ -952,7 +985,9 @@ export default function StockList({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-6 bg-base-bg border border-border-main text-text-normal text-[10px] px-1.5 outline-none font-bold box-border inline-flex items-center"
+              className={`h-6 border border-border-main text-[10px] px-1.5 outline-none font-bold box-border inline-flex items-center ${
+                theme === 'gray' ? 'bg-white text-text-bright' : 'bg-base-bg text-text-normal'
+              }`}
             >
               <option value="default">{language === 'EN' ? 'Default' : '登録順'}</option>
               <option value="code_asc">{t.sortCode}</option>
@@ -962,17 +997,27 @@ export default function StockList({
             </select>
           </div>
 
-          <div className="h-6 inline-flex items-stretch border border-border-main bg-base-bg divide-x divide-border-main box-border">
+          <div className={`h-6 inline-flex items-stretch border border-border-main divide-x divide-border-main box-border ${
+            theme === 'gray' ? 'bg-white' : 'bg-base-bg'
+          }`}>
             <button
               onClick={() => handleViewModeChange('card')}
-              className={`px-1.5 flex items-center justify-center transition-colors ${viewMode === 'card' ? 'bg-border-main text-text-bright' : 'text-text-dim hover:text-text-normal'}`}
+              className={`px-1.5 flex items-center justify-center transition-colors ${
+                viewMode === 'card'
+                  ? (theme === 'gray' ? 'bg-[#e0e0e0] text-[#111111]' : 'bg-border-main text-text-bright')
+                  : (theme === 'gray' ? 'text-text-dim hover:text-text-bright hover:bg-[#f4f4f4]' : 'text-text-dim hover:text-text-normal')
+              }`}
               title={t.cardView}
             >
               <LayoutGrid size={13} />
             </button>
             <button
               onClick={() => handleViewModeChange('list')}
-              className={`px-1.5 flex items-center justify-center transition-colors ${viewMode === 'list' ? 'bg-border-main text-text-bright' : 'text-text-dim hover:text-text-normal'}`}
+              className={`px-1.5 flex items-center justify-center transition-colors ${
+                viewMode === 'list'
+                  ? (theme === 'gray' ? 'bg-[#e0e0e0] text-[#111111]' : 'bg-border-main text-text-bright')
+                  : (theme === 'gray' ? 'text-text-dim hover:text-text-bright hover:bg-[#f4f4f4]' : 'text-text-dim hover:text-text-normal')
+              }`}
               title={t.listView}
             >
               <ListIcon size={13} />
@@ -1028,7 +1073,7 @@ export default function StockList({
                       : (isSelected ? 'border-border-light ring-1 ring-border-light' : 'border-border-main hover:border-border-light')
                   }`}
                   style={{
-                    backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined,
+                    backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined,
                   }}
                 >
                   {/* Card Upper Section */}
@@ -1067,7 +1112,7 @@ export default function StockList({
                           className={`font-mono font-black tracking-wider px-1.5 py-0.5 border hover:underline transition-colors shrink-0 ${
                             theme === 'paper'
                               ? 'border-[#c24523] bg-[#d95430] hover:bg-[#c24523] text-white shadow-xs'
-                              : `border-border-main ${theme === 'light' ? 'bg-black text-white' : 'bg-white text-black'}`
+                              : `border-border-main ${(theme === 'light' || theme === 'gray') ? 'bg-black text-white' : 'bg-white text-black'}`
                           }`}
                           style={{ 
                             fontSize: (isCompact || cardColumns >= 4) 
@@ -1489,12 +1534,12 @@ export default function StockList({
                         ? (dragInsertPosition === 'before' ? 'border-t-2 border-t-border-light bg-border-main/30' : 'border-b-2 border-b-border-light bg-border-main/30')
                         : (isSelected 
                             ? 'border-border-light bg-border-main/20' 
-                            : ((theme === 'light' || theme === 'paper') 
-                                ? 'border-border-main hover:border-border-light bg-white hover:bg-[#faf8f5]' 
+                            : ((theme === 'light' || theme === 'gray' || theme === 'paper') 
+                                ? `border-border-main hover:border-border-light bg-white ${theme === 'paper' ? 'hover:bg-[#faf8f5]' : 'hover:bg-[#f4f4f4]'}` 
                                 : 'border-border-main hover:border-border-light bg-base-bg/30 hover:bg-base-bg/80'))
                     }`}
                     style={{
-                      backgroundColor: !isSelected && !isDropTarget && (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                      backgroundColor: !isSelected && !isDropTarget && (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                     }}
                   >
                     {/* Col 1: Code & Checkbox */}
@@ -1532,7 +1577,7 @@ export default function StockList({
                         className={`font-mono font-bold tracking-widest hover:underline truncate shrink-0 transition-colors ${
                           theme === 'paper'
                             ? 'px-1 py-0.5 border border-[#c24523] bg-[#d95430] hover:bg-[#c24523] text-white shadow-2xs rounded-xs'
-                            : (theme === 'light' ? 'text-black' : 'text-white')
+                            : ((theme === 'light' || theme === 'gray') ? 'text-black' : 'text-white')
                         }`}
                         style={{ fontSize: Math.max(10, Math.round(listFontSize * 0.9)) }}
                         title={`${st.code}（別ウィンドウで株探を開く）`}
@@ -1728,12 +1773,12 @@ export default function StockList({
                         width: columnWidths.actions, 
                         minWidth: MIN_COLUMN_WIDTHS.actions, 
                         flexShrink: 0,
-                        backgroundColor: !isSelected && (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                        backgroundColor: !isSelected && (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                       }}
                       className={`sticky right-0 z-10 self-stretch flex items-center justify-end px-1.5 overflow-hidden transition-colors ${
                         isSelected 
-                          ? (theme === 'light' ? 'bg-[#cbd5e1]' : theme === 'paper' ? 'bg-[#E5DEC9]' : 'bg-[#1c2128]') 
-                          : ((theme === 'light' || theme === 'paper') ? 'bg-[#ffffff] group-hover:bg-[#faf8f5]' : 'bg-[#0d1117] group-hover:bg-[#161b22]')
+                          ? (theme === 'light' ? 'bg-[#e5e5e5]' : theme === 'gray' ? 'bg-[#dfdfdf]' : theme === 'paper' ? 'bg-[#E5DEC9]' : 'bg-[#1c2128]') 
+                          : ((theme === 'light' || theme === 'gray' || theme === 'paper') ? (theme === 'paper' ? 'bg-[#ffffff] group-hover:bg-[#faf8f5]' : 'bg-[#ffffff] group-hover:bg-[#f4f4f4]') : 'bg-[#0d1117] group-hover:bg-[#161b22]')
                       }`}
                     >
                       <button

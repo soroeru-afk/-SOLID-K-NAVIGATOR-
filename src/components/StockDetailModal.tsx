@@ -79,7 +79,7 @@ export default function StockDetailModal({
     const v = localStorage.getItem('KNAV_TTS_RATE_ICHIRO');
     if (v) return parseFloat(v);
     const legacy = localStorage.getItem('KNAV_TTS_RATE');
-    return legacy ? parseFloat(legacy) : 1.0;
+    return legacy ? parseFloat(legacy) : 2.0;
   });
   const [ichiroPitch, setIchiroPitch] = useState<number>(() => {
     const v = localStorage.getItem('KNAV_TTS_PITCH_ICHIRO');
@@ -92,7 +92,7 @@ export default function StockDetailModal({
   const [harukaRate, setHarukaRate] = useState<number>(() => {
     const v = localStorage.getItem('KNAV_TTS_RATE_HARUKA');
     if (v) return parseFloat(v);
-    return 1.0;
+    return 1.6;
   });
   const [harukaPitch, setHarukaPitch] = useState<number>(() => {
     const v = localStorage.getItem('KNAV_TTS_PITCH_HARUKA');
@@ -120,7 +120,7 @@ export default function StockDetailModal({
   // Helper for voice button styling: active gets theme accent with white text, inactive gets white background
   const getVoiceButtonClass = (isActive: boolean) => {
     if (!isActive) {
-      return (theme === 'light' || theme === 'paper')
+      return (theme === 'light' || theme === 'gray' || theme === 'paper')
         ? 'bg-white text-text-dim hover:text-text-bright'
         : 'bg-panel-bg text-text-dim hover:text-text-bright';
     }
@@ -133,9 +133,11 @@ export default function StockDetailModal({
         return 'bg-[#2e3646] text-white shadow-xs';
       case 'red':
         return 'bg-[#dc2626] text-white shadow-xs';
+      case 'gray':
+        return 'bg-[#262626] text-white shadow-xs';
       case 'light':
       default:
-        return 'bg-[#020617] text-white shadow-xs';
+        return 'bg-[#171717] text-white shadow-xs';
     }
   };
 
@@ -458,7 +460,7 @@ export default function StockDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
       <div 
         className="w-full max-w-4xl max-h-[92vh] flex flex-col bg-panel-bg border border-border-main shadow-2xl overflow-hidden font-sans"
-        style={{ color: (theme === 'light' || theme === 'paper') ? '#24292f' : '#adbac7' }}
+        style={{ color: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#262626' : '#adbac7' }}
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-border-main bg-base-bg">
@@ -467,7 +469,7 @@ export default function StockDetailModal({
               className={`font-mono text-lg sm:text-xl font-black px-2.5 py-1 border tracking-wider shrink-0 ${
                 theme === 'paper'
                   ? 'border-[#c24523] bg-[#d95430] text-white shadow-xs'
-                  : `border-border-main ${theme === 'light' ? 'bg-black text-white' : 'bg-white text-black'}`
+                  : `border-border-main ${(theme === 'light' || theme === 'gray') ? 'bg-black text-white' : 'bg-white text-black'}`
               }`}
             >
               {stock.code}
@@ -529,7 +531,7 @@ export default function StockDetailModal({
           <div 
             className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 border border-border-main"
             style={{
-              backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+              backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
             }}
           >
             <div>
@@ -587,7 +589,7 @@ export default function StockDetailModal({
                   placeholder="---"
                   className="w-28 border border-border-main px-2 py-1 text-sm sm:text-base text-text-bright focus:outline-none focus:border-border-light font-mono"
                   style={{
-                    backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                    backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                   }}
                 />
               </div>
@@ -625,7 +627,7 @@ export default function StockDetailModal({
                       placeholder="例: 2981"
                       className="w-24 border border-border-main px-1.5 py-1 text-sm text-text-bright focus:outline-none focus:border-[#58a6ff] font-mono"
                       style={{
-                        backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                        backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                       }}
                       autoFocus
                       onKeyDown={(e) => {
@@ -658,7 +660,7 @@ export default function StockDetailModal({
                       placeholder="設定日"
                       className="w-28 border border-border-main/50 px-1.5 py-0.5 text-[10px] text-text-dim focus:outline-none font-mono"
                       style={{
-                        backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                        backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                       }}
                     />
                     {bwp && (
@@ -739,7 +741,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="株探の基本情報を完全に独立した新規ウィンドウで開く"
               >
@@ -756,7 +758,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="株探のチャート画面を完全に独立した新規ウィンドウで開く"
               >
@@ -773,7 +775,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="株探の決算・業績画面を完全に独立した新規ウィンドウで開く"
               >
@@ -790,7 +792,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="株探のニュース画面を完全に独立した新規ウィンドウで開く"
               >
@@ -807,7 +809,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="Yahoo!ファイナンス公式トップを開く（リアルタイム株価・板情報・制限値幅）"
               >
@@ -824,7 +826,7 @@ export default function StockDetailModal({
                 }}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 border border-border-main hover:border-border-light hover:text-text-bright transition-colors font-bold text-xs sm:text-sm"
                 style={{
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
                 title="Yahoo!ファイナンスの銘柄別掲示板を開く"
               >
@@ -850,7 +852,7 @@ export default function StockDetailModal({
                   <div 
                     className="h-6 flex items-stretch border border-border-main rounded-xs overflow-hidden box-border"
                     style={{
-                      backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                      backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                     }}
                   >
                     <button
@@ -921,8 +923,8 @@ export default function StockDetailModal({
                     className={`w-[72px] min-w-[72px] max-w-[72px] h-6 flex items-center justify-center gap-1 font-bold text-xs transition-colors rounded-xs border-[1.5px] ml-0.5 shrink-0 box-border ${
                       isSpeaking
                         ? 'bg-red-500/20 text-red-400 border-red-500/60 hover:bg-red-500/30'
-                        : (theme === 'light' || theme === 'paper')
-                          ? 'bg-panel-bg text-black border-slate-500 hover:border-black hover:bg-border-main'
+                        : (theme === 'light' || theme === 'gray' || theme === 'paper')
+                          ? 'bg-panel-bg text-black border-neutral-500 hover:border-black hover:bg-border-main'
                           : 'bg-panel-bg text-white border-white/50 hover:border-white/80 hover:bg-border-main'
                     }`}
                     title={isSpeaking ? "読み上げを停止" : "企業概要から文章を音声読み上げ（テキスト選択時は選択部分）"}
@@ -933,11 +935,11 @@ export default function StockDetailModal({
                       ) : (
                         <Volume2 
                           size={12} 
-                          className={(theme === 'light' || theme === 'paper') ? 'text-black shrink-0' : 'text-white shrink-0'} 
+                          className={(theme === 'light' || theme === 'gray' || theme === 'paper') ? 'text-black shrink-0' : 'text-white shrink-0'} 
                         />
                       )}
                     </span>
-                    <span className={`shrink-0 leading-none ${(theme === 'light' || theme === 'paper') ? (isSpeaking ? 'text-red-600' : 'text-black') : (isSpeaking ? 'text-red-400' : 'text-white')}`}>
+                    <span className={`shrink-0 leading-none ${(theme === 'light' || theme === 'gray' || theme === 'paper') ? (isSpeaking ? 'text-red-600' : 'text-black') : (isSpeaking ? 'text-red-400' : 'text-white')}`}>
                       {isSpeaking ? '停止' : '再生'}
                     </span>
                   </button>
@@ -979,7 +981,7 @@ export default function StockDetailModal({
             <div 
               className="p-4 border border-border-main"
               style={{
-                backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
               }}
             >
               {isEditingDesc ? (
@@ -990,7 +992,7 @@ export default function StockDetailModal({
                   className="w-full h-28 border border-border-light p-3 text-text-bright leading-relaxed focus:outline-none resize-y"
                   style={{ 
                     fontSize: `${memoFontSize}px`,
-                    backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                    backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                   }}
                 />
               ) : descText ? (
@@ -1082,7 +1084,7 @@ export default function StockDetailModal({
                 style={{ 
                   fontSize: `${memoFontSize}px`, 
                   lineHeight: 1.6,
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
               >
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-border-main/50 text-xs text-text-dim">
@@ -1152,7 +1154,7 @@ export default function StockDetailModal({
                 style={{ 
                   fontSize: `${memoFontSize}px`, 
                   lineHeight: 1.6,
-                  backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+                  backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
                 }}
               />
             )}
@@ -1184,7 +1186,7 @@ export default function StockDetailModal({
             onClick={onClose}
             className="px-5 py-2 border border-border-main hover:border-border-light text-text-bright transition-colors font-bold text-xs rounded-xs"
             style={{
-              backgroundColor: (theme === 'light' || theme === 'paper') ? '#FFFFFF' : undefined
+              backgroundColor: (theme === 'light' || theme === 'gray' || theme === 'paper') ? '#FFFFFF' : undefined
             }}
           >
             {t.close}
